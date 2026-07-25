@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtex Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0b0b0b;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .box {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.15);
+            border: 1px solid #2a2a2a;
+        }
+        h2 {
+            color: #ff4d4d;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .btn {
+            background: #ff4d4d;
+            color: #000;
+            border: none;
+            padding: 14px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+        .btn:hover {
+            background: #ff6666;
+            transform: scale(1.02);
+        }
+        .output-area {
+            margin-top: 20px;
+            background: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 16px;
+            min-height: 120px;
+            max-height: 300px;
+            overflow-y: auto;
+            color: #00ff88;
+            font-size: 14px;
+            word-break: break-all;
+            user-select: all;
+        }
+        .output-area:empty::before {
+            content: "virtex akan muncul di sini...";
+            color: #555;
+            font-style: italic;
+        }
+        .copy-btn {
+            margin-top: 12px;
+            background: #2a2a2a;
+            color: #ccc;
+            border: 1px solid #444;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Courier New', monospace;
+            transition: 0.3s;
+        }
+        .copy-btn:hover {
+            background: #333;
+            color: #fff;
+        }
+        .info {
+            color: #888;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 16px;
+            border-top: 1px solid #222;
+            padding-top: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>⚡ VIRTEX GENERATOR</h2>
+    <button class="btn" id="generateBtn">▶ GENERATE</button>
+    <div class="output-area" id="output"></div>
+    <button class="copy-btn" id="copyBtn">📋 COPY VIRTEX</button>
+    <div class="info">karakter zero-width + kombinasi unicode panjang — copy dan tempel di chat</div>
+</div>
+
+<script>
+    function generateVirtex() {
+        const chars = [
+            '\u200B', // zero-width space
+            '\u200C', // zero-width non-joiner
+            '\u200D', // zero-width joiner
+            '\uFEFF', // zero-width no-break space
+            '\u0600', // arabic
+            '\u061F', // arabic question
+            '\u0640', // tatweel
+            '\u0650', // arabic kasra
+            '\u0670', // arabic superscript alef
+            '\u06D6', // arabic small high ligature
+            '\u06DD', // arabic end of ayah
+            '\u0D00', // malayalam
+            '\u0D15', // ka
+            '\u0D30', // ra
+            '\u0970', // devanagari
+            '\u200E', // left-to-right mark
+            '\u200F', // right-to-left mark
+            '\u202A', // left-to-right embedding
+            '\u202B', // right-to-left embedding
+            '\u202C', // pop directional formatting
+            '\u202D', // left-to-right override
+            '\u202E'  // right-to-left override
+        ];
+        
+        let result = '';
+        const length = 2000 + Math.floor(Math.random() * 3000);
+        for (let i = 0; i < length; i++) {
+            const c = chars[Math.floor(Math.random() * chars.length)];
+            result += c;
+            if (i % 100 === 0) result += '\u200D';
+        }
+        return result;
+    }
+
+    const generateBtn = document.getElementById('generateBtn');
+    const output = document.getElementById('output');
+    const copyBtn = document.getElementById('copyBtn');
+
+    generateBtn.addEventListener('click', function() {
+        output.textContent = generateVirtex();
+    });
+
+    copyBtn.addEventListener('click', function() {
+        const text = output.textContent;
+        if (!text) {
+            alert('Generate virtex dulu, sayang ><');
+            return;
+        }
+        navigator.clipboard.writeText(text).then(() => {
+            alert('✔ Virtex berhasil di-copy!');
+        }).catch(() => {
+            // fallback
+            const range = document.createRange();
+            range.selectNode(output);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            document.execCommand('copy');
+            alert('✔ Copied!');
+        });
+    });
+</script>
+</body>
+</html>
